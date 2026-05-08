@@ -1,0 +1,13 @@
+/* 1. Prevent horizontal page sliding */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden; /* Hides anything that bleeds off the side of the screen */
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Force padding to stay inside element widths */
+*, *::before, *::after {
+  box-sizing: border-box; 
+}
+

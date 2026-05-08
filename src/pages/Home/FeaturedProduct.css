@@ -1,0 +1,248 @@
+/* ===========================
+   FeaturedProduct.css
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Section ---------- */
+.featured-section {
+  padding: 4rem 10%;
+  font-family: 'Inter', Arial, sans-serif;
+  text-align: center;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+}
+
+.featured-section h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Filter Bar ---------- */
+.filter-bar-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.filter-bar {
+  display: flex;
+  background-color: #e9ecef;
+  padding: 0.3rem;
+  border-radius: 50px;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  background: transparent;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  color: #1a1a1a;
+}
+
+.filter-btn.active {
+  background-color: white;
+  color: #1a1a1a;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Product Grid ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+/* ---------- Product Card ---------- */
+.product-card {
+  text-align: left;
+  background-color: white;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-color: #d1d5db;
+}
+
+/* ---------- Image Wrapper ---------- */
+.product-image-wrapper {
+  position: relative;
+  height: 240px;
+  width: 100%;
+  padding: 1.5rem;
+  background-color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.product-image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image-wrapper img {
+  transform: scale(1.08);
+}
+
+/* ---------- Product Info ---------- */
+.product-info {
+  padding: 1.1rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  border-top: 1px solid #f0f0f0;
+}
+
+.product-label {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.product-title {
+  margin: 0 0 0.85rem 0;
+  font-size: 0.92rem;
+  color: #1a1a1a;
+  line-height: 1.5;
+  font-weight: 500;
+  /* Clamp to 2 lines — keeps all cards the same height */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Pricing ---------- */
+.product-pricing {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.current-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+}
+
+.original-price {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+/* Tablet — 2 columns */
+@media (max-width: 1024px) {
+  .featured-section {
+    padding: 3rem 6%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .featured-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .product-image-wrapper {
+    height: 200px;
+    padding: 1rem;
+  }
+}
+
+/* Mobile — 2 compact columns */
+@media (max-width: 480px) {
+  .featured-section {
+    padding: 2.5rem 4%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .product-image-wrapper {
+    height: 160px;
+    padding: 0.75rem;
+  }
+
+  .product-info {
+    padding: 0.75rem 0.85rem 1rem;
+  }
+
+  .product-title {
+    font-size: 0.82rem;
+  }
+
+  .current-price {
+    font-size: 0.95rem;
+  }
+
+  .filter-bar {
+    gap: 0.15rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}

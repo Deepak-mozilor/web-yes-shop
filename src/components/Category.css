@@ -1,0 +1,170 @@
+/* ===========================
+   Category.css
+=========================== */
+
+/* 1. Section */
+.category-section {
+  padding: 4rem 10%;
+  box-sizing: border-box;
+}
+
+.category-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.category-sub {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* 2. Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+/* 3. Card */
+.category-card {
+  height: 300px;
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  /* Only transform on transition — background handled by pseudo-element */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* 4. Pseudo-element handles the zoom —
+   fixes the gradient+image background-size glitch */
+.category-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+  z-index: 0;
+  border-radius: 14px;
+}
+
+.category-card:hover::before {
+  transform: scale(1.08);
+}
+
+/* Gradient overlay sits above the image */
+.category-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.75));
+  z-index: 1;
+  border-radius: 14px;
+}
+
+/* Text sits above both layers */
+.card-title,
+.card-count {
+  position: relative;
+  z-index: 2;
+}
+
+/* 5. Card Text */
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.01em;
+}
+
+.card-count {
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* 6. Category Images (on ::before) */
+.men::before {
+  background-image: url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80');
+}
+
+.women::before {
+  background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80');
+}
+
+.accessories::before {
+  background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80');
+}
+
+.electronics::before {
+  background-image: url('https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=80');
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+/* Tablet — 2 columns */
+@media (max-width: 968px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-card {
+    height: 260px;
+  }
+}
+
+/* Mobile — 1 column */
+@media (max-width: 560px) {
+  .category-section {
+    padding: 3rem 6%;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .category-card {
+    height: 200px;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .category-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Small phones — stack to 1 column */
+@media (max-width: 360px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    height: 180px;
+  }
+}

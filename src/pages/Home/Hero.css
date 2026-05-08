@@ -1,0 +1,118 @@
+/* 1. The Main Container */
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    padding: 6rem 3rem;
+    padding-left: 10%; /* Consolidating padding overrides */
+    color: white;
+    
+    background-image: 
+        linear-gradient(to bottom, rgba(255, 255, 255, 0) 80%, rgba(255, 255, 255, 1) 100%),
+        linear-gradient(to right, #0056D2, #8b3ad6);
+    
+    min-height: 50vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    box-sizing: border-box;
+}
+
+.heroTitle {
+    font-size: 60px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.hero-subtitle {
+    color: oklch(93.2% 0.032 255.585);
+    font-size: 1.25rem;
+    max-width: 700px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem; 
+}
+
+.hero-btn {
+    background-color: white;
+    color: #0056D2;
+    font-size: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES 
+   ========================================= */
+
+/* Tablet Devices (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .hero-container {
+        padding: 5rem 2rem;
+        padding-left: 5%; /* Reduces the heavy left padding on smaller screens */
+    }
+    
+    .heroTitle {
+        font-size: 48px; /* Scales down the massive title slightly */
+    }
+}
+
+/* Mobile Devices (Standard) */
+@media (max-width: 768px) {
+    .hero-container {
+        padding: 4rem 1.5rem;
+        align-items: center; /* Centers content for mobile layouts */
+        text-align: center;
+    }
+    
+    .heroTitle {
+        font-size: 38px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-buttons {
+        flex-wrap: wrap; /* Allows buttons to wrap to the next line if space is tight */
+        justify-content: center;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .hero-container {
+        padding: 3rem 1rem;
+    }
+    
+    .heroTitle {
+        font-size: 32px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column; /* Stacks the buttons vertically on very small screens */
+        width: 100%;
+    }
+    
+    .hero-btn {
+        width: 100%; /* Makes buttons full-width for easy tapping */
+        padding: 1rem; /* Slightly larger tap target */
+    }
+}

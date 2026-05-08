@@ -1,0 +1,118 @@
+
+.shop-page {
+  background-color: #f8f9fa; 
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.shop-header-gradient {
+  width: 100%;
+  color: white; /* All text inside the gradient is white */
+  text-align: left; /* Aligns all text to the left like the screenshot */
+  
+  /* THE MAGIC: Linear gradient from blue to purple-magenta */
+  background-image: linear-gradient(to right, #0056D2, #A11EBF);
+  
+  padding: 3rem 10% 3rem 10%; 
+}
+
+/* The inner content container */
+.shop-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Space between back arrow, title, and count */
+}
+
+/* "<- Back" Link Styling */
+.back-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.back-link:hover {
+  opacity: 1; /* Pops on hover */
+}
+
+/* The massive title */
+.shop-header-content h2 {
+  font-size: 4rem; /* Matching the large bold title in the image */
+  font-weight: 800;
+  margin: 0; /* Remove default margins so gap works */
+}
+
+/* The dynamic product count */
+.shop-header-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  
+  margin-top: 5rem; 
+  
+  padding: 0 5% 4rem 5%; 
+  
+  box-sizing: border-box;
+}
+
+.page-loading {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #555;
+}
+
+.shop-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.shop-header h2 {
+  font-size: 3rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.shop-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Grid Layout */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+/* Mobile Responsiveness for the Grid */
+@media (max-width: 1024px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 items on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 items on small tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-grid {
+    grid-template-columns: 1fr; /* 1 item on phones */
+  }
+}

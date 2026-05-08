@@ -1,0 +1,278 @@
+.checkout-page {
+  padding: 2rem 5% 5rem 5%;
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: #fafafa; /* Light gray background like the screenshot */
+  min-height: 100vh;
+}
+
+.checkout-header-wrapper {
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+}
+
+.checkout-back-btn {
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: #1a1a1a;
+}
+
+.checkout-title {
+  font-size: 2.5rem;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+/* Layout */
+.checkout-container {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Left Column Cards */
+.checkout-card {
+  background-color: white;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkout-card h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Forms */
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.form-group input {
+  background-color: #f4f4f5; /* Light gray input background */
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  color: #1a1a1a;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  box-shadow: 0 0 0 2px #e5e7eb;
+}
+
+.form-group input::placeholder {
+  color: #a1a1aa;
+}
+
+.form-row.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-row.three-cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Trust Badges */
+.checkout-trust-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.trust-card {
+  background-color: white;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.trust-card svg {
+  width: 32px;
+  height: 32px;
+}
+
+.trust-card span {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Right Column Summary */
+.order-summary-card {
+  background-color: white;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 2rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.order-summary-card h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.summary-item {
+  display: flex;
+  gap: 1rem;
+}
+
+.summary-item-img {
+  width: 60px;
+  height: 60px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-item-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.summary-item-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.summary-item-title {
+  margin: 0 0 0.25rem 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.summary-item-meta {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.summary-item-price {
+  margin: 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.summary-divider {
+  border: 0;
+  height: 1px;
+  background-color: #eaeaea;
+  margin: 1.5rem 0;
+}
+
+.summary-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.grand-total {
+  color: #1a1a1a;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: #0b0f19;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 1rem;
+}
+
+.place-order-btn:hover {
+  background-color: #1a2233;
+}
+
+.terms-text {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 968px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .order-summary-card {
+    position: relative;
+    top: 0;
+  }
+  
+  .form-row.three-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .checkout-trust-badges {
+    grid-template-columns: 1fr;
+  }
+}

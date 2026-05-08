@@ -1,0 +1,311 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  padding-left: 10%;
+  padding-right: 10%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.navbar h1{
+    color: #2563eb;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 24px;
+}
+
+.navbar a{
+    text-decoration: none;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  gap: 2rem;
+}
+
+.links{
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.links a{
+    color: black;
+}
+
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background-color: #f1f3f5; /* Light gray from the screenshot */
+  padding: 0.75rem 1.25rem;
+  border-radius: 50px; /* Makes it a pill shape */
+  width: 270px; /* Adjust this to make it wider or narrower */
+}
+
+/* Search Icon inside the bar */
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: #6b7280; /* Gray color for the icon */
+  margin-right: 0.5rem;
+}
+
+/* The invisible form/input */
+.searchBar form {
+  width: 100%;
+}
+
+.searchBar input {
+  width: 100%;
+  border: none;
+  background: transparent; /* Makes the input blend with the gray pill */
+  outline: none;
+  font-size: 1rem;
+  color: #1a1a1a;
+}
+
+.searchBar input::placeholder {
+  color: #6b7280; /* Gray placeholder text */
+}
+
+/* Profile and Cart Icons Container */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Space between the two icons */
+}
+
+/* The SVG Icons themselves */
+.nav-icons a {
+  color: #1a1a1a; /* Dark color like the screenshot */
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.nav-icons svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hover effect so users know they are clickable */
+.nav-icons a:hover {
+  color: #3b82f6; /* Or whatever your shop's accent color is */
+}
+
+.cart-icon-wrapper {
+  position: relative; /* Allows the badge to sit on top of the icon */
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff3b30;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Auth Nav */
+.auth-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-nav span {
+  font-size: 14px;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.auth-nav a {
+  font-size: 14px;
+  color: #fff;
+  background-color: #2563eb;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.auth-nav a:hover {
+  background-color: #1d4ed8;
+}
+
+.auth-nav button {
+  font-size: 14px;
+  color: #2563eb;
+  background: transparent;
+  border: 1.5px solid #2563eb;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-nav button:hover {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* Tablet Devices & Smaller Laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .navbar {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .searchBar {
+    width: 200px; /* Shrinks the search bar slightly to fit */
+  }
+
+  .right {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 5%;
+    flex-wrap: wrap; /* Allows elements to stack if they run out of room */
+  }
+
+  .navbar h1 {
+    font-size: 20px; /* Slightly smaller logo text */
+  }
+
+  .links {
+    display: none; /* Hides the standard text links on mobile to save space */
+  }
+
+  .right {
+    gap: 1rem;
+  }
+
+  /* Moves the search bar to its own row below the main nav items */
+  .searchBar {
+    order: 3; 
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .auth-nav span {
+    display: none; /* Hides text like "Welcome" to free up space */
+  }
+}
+
+/* Very Small Mobile Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-icons {
+    gap: 1rem;
+  }
+
+  /* Shrinks the auth buttons slightly for tiny screens */
+  .auth-nav a, 
+  .auth-nav button {
+    padding: 0.35rem 0.75rem;
+    font-size: 13px;
+  }
+}
+
+/* --- Desktop Hamburger Base (Hidden by default) --- */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #1a1a1a;
+  padding: 0;
+  margin-right: 15px;
+}
+
+.hamburger svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (Update 768px block)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    position: relative; /* Required so the dropdown attaches to the nav */
+    padding: 1rem 5%;
+    flex-wrap: wrap;
+  }
+
+  .hamburger {
+    display: block; /* Show hamburger icon */
+  }
+
+  /* Style the links as a dropdown menu */
+  .links {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Pushes it exactly below the navbar */
+    left: 0;
+    width: 100%;
+    background-color: white;
+    flex-direction: column;
+    padding: 1rem 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+
+  /* When the 'active' class is added via React state, show the menu */
+  .links.active {
+    display: flex; 
+  }
+
+  /* Space out the links inside the mobile dropdown */
+  .links a {
+    padding: 0.75rem 2rem;
+    font-size: 16px;
+    border-bottom: 1px solid #f1f3f5;
+  }
+
+  .links a:last-child {
+    border-bottom: none;
+  }
+
+  /* Keep the rest of your 768px styles (Search bar wrapping, etc.) */
+  .right {
+    gap: 1rem;
+  }
+
+  .searchBar {
+    order: 3; 
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .auth-nav span {
+    display: none; 
+  }
+}
